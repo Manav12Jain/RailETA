@@ -1,0 +1,13 @@
+**
+!app/
+!app/dashboard.py
+!configs/
+!configs/rail.toml
+!src/
+!src/raileta/
+!src/raileta/**/*.py
+!src/raileta/*.py
+!pyproject.toml
+!requirements.txt
+!.streamlit/
+!.streamlit/config.toml

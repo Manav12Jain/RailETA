@@ -1,0 +1,25 @@
+x-common: &common
+  build: .
+  image: raileta-local
+  volumes:
+    - ./models:/opt/rail/models:ro
+    - ./data/processed:/opt/rail/data/processed:ro
+    - ./reports:/opt/rail/reports:ro
+services:
+  dashboard:
+    <<: *common
+    ports: ["127.0.0.1:8501:8501"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:8501/_stcore/health')"]
+      interval: 20s
+      timeout: 8s
+      retries: 5
+  api:
+    <<: *common
+    command: ["python","-m","uvicorn","raileta.api:app","--host","0.0.0.0","--port","8000"]
+    ports: ["127.0.0.1:8000:8000"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:8000/health')"]
+      interval: 20s
+      timeout: 8s
+      retries: 5

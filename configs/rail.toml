@@ -1,0 +1,16 @@
+[data]
+archive = "Indian-Railway-Network-and-Delays.zip"
+start = "2024-09-01"
+validation = "2024-09-21"
+calibration = "2024-09-24"
+test = "2024-09-26"
+end = "2024-10-01"
+extreme_minutes = 360
+
+[model]
+seed = 28
+threads = 4
+trials = 30
+tuning_rows = 60000
+fit_rows = 600000
+alpha = 0.2

@@ -1,0 +1,1219 @@
+{
+  "audit": {
+    "rows": 1282325,
+    "trains": 3892,
+    "stations": 4736,
+    "journeys": 57485,
+    "route_rows": 85055,
+    "edges": 9336,
+    "zone_codes": 4735,
+    "first": "2024-09-01",
+    "last": "2024-09-30",
+    "duplicate_rows": 0,
+    "duplicate_keys": 0,
+    "duplicate_routes": 0,
+    "missing": {
+      "delays": {},
+      "routes": {
+        "station_name": 7
+      },
+      "edges": {}
+    },
+    "unequal_delays": 0,
+    "minimum": 0,
+    "maximum": 4336,
+    "extreme_minutes": 360,
+    "extreme": 16888,
+    "ambiguous_trains": 4,
+    "unmatched": 62,
+    "schedule_differences": 19663,
+    "matched_checked": 1278566,
+    "arrival_mismatches": 59147,
+    "departure_mismatches": 59147,
+    "clock_offsets": {
+      "arrival": {
+        "signed_minutes": {
+          "0": 1219419,
+          "1": 59147
+        },
+        "midnight_wraps": 4
+      },
+      "departure": {
+        "signed_minutes": {
+          "0": 1219419,
+          "1": 59147
+        },
+        "midnight_wraps": 16
+      },
+      "both_mismatch": 59147,
+      "both_mismatch_zero_delay": 59147
+    },
+    "overnight_journeys": 33487,
+    "invalid_order_runs": 15748,
+    "kept_rows": 1278566,
+    "kept_runs": 57347,
+    "missing_zone": 0
+  },
+  "periods": {
+    "archive": "Indian-Railway-Network-and-Delays.zip",
+    "start": "2024-09-01",
+    "validation": "2024-09-21",
+    "calibration": "2024-09-24",
+    "test": "2024-09-26",
+    "end": "2024-10-01",
+    "extreme_minutes": 360
+  },
+  "runtime": {
+    "python": "3.11",
+    "project": "SIH26028"
+  },
+  "split_runs": {
+    "calibration": 2462,
+    "drop": 4048,
+    "test": 9699,
+    "train": 36644,
+    "validation": 4494
+  },
+  "test_pairs": 3315430,
+  "baselines": {
+    "Timetable": {
+      "mae": 36.7138,
+      "rmse": 91.7052,
+      "within_5": 0.45308,
+      "within_10": 0.52319,
+      "within_15": 0.58585
+    },
+    "Persistence": {
+      "mae": 27.9608,
+      "rmse": 63.8518,
+      "within_5": 0.34816,
+      "within_10": 0.47662,
+      "within_15": 0.57488
+    },
+    "Station history": {
+      "mae": 36.1499,
+      "rmse": 76.1287,
+      "within_5": 0.26257,
+      "within_10": 0.40824,
+      "within_15": 0.51441
+    },
+    "Current delay + usual_change": {
+      "mae": 25.3698,
+      "rmse": 59.6101,
+      "within_5": 0.36147,
+      "within_10": 0.50868,
+      "within_15": 0.61013
+    }
+  },
+  "traffic_lookup": {
+    "sections": 1221219,
+    "matched": 1221219
+  },
+  "training": {
+    "features": [
+      "current",
+      "prev1",
+      "prev2",
+      "prev3",
+      "trend",
+      "origin",
+      "peak",
+      "stops",
+      "km",
+      "minutes",
+      "speed",
+      "halt_minutes",
+      "progress",
+      "kind",
+      "hour",
+      "weekday",
+      "usual_change",
+      "usual_target",
+      "usual_section",
+      "last_section",
+      "recent_mean",
+      "recent_count",
+      "traffic",
+      "zone"
+    ],
+    "training_start": "2024-09-01",
+    "training_end_exclusive": "2024-09-21",
+    "training_pairs": 600000,
+    "trials": 30,
+    "validation_pairs": 60000,
+    "best_params": {
+      "learning_rate": 0.17663445311322992,
+      "num_leaves": 48,
+      "min_data_in_leaf": 27,
+      "feature_fraction": 0.934567470104445
+    },
+    "tuning_mae": 20.326441949497354,
+    "rounds": 110,
+    "validation": {
+      "point": {
+        "mae": 20.03492458250268,
+        "pinball": 10.01746229125134
+      },
+      "lower": {
+        "mae": 27.513629733001668,
+        "pinball": 3.5010567725670607
+      },
+      "upper": {
+        "mae": 40.738845343615395,
+        "pinball": 6.361003797223806
+      }
+    },
+    "padding": 0.0,
+    "calibration_pairs": 593206,
+    "target_coverage": 0.8
+  },
+  "evaluation": {
+    "scores": {
+      "Timetable": {
+        "mae": 36.7138,
+        "rmse": 91.7052,
+        "within_5": 0.45308,
+        "within_10": 0.52319,
+        "within_15": 0.58585
+      },
+      "Persistence": {
+        "mae": 27.9608,
+        "rmse": 63.8518,
+        "within_5": 0.34816,
+        "within_10": 0.47662,
+        "within_15": 0.57488
+      },
+      "Station history": {
+        "mae": 36.1499,
+        "rmse": 76.1287,
+        "within_5": 0.26257,
+        "within_10": 0.40824,
+        "within_15": 0.51441
+      },
+      "Current delay + usual_change": {
+        "mae": 25.3698,
+        "rmse": 59.6101,
+        "within_5": 0.36147,
+        "within_10": 0.50868,
+        "within_15": 0.61013
+      },
+      "LightGBM": {
+        "mae": 22.3271,
+        "rmse": 57.6156,
+        "within_5": 0.4357,
+        "within_10": 0.58469,
+        "within_15": 0.67525
+      }
+    },
+    "improvement_pct": {
+      "Timetable": 39.186,
+      "Persistence": 20.149,
+      "Station history": 38.237,
+      "Current delay + usual_change": 11.993
+    },
+    "coverage": 0.8235535058800819,
+    "raw_coverage": 0.8235535058800819,
+    "mean_width": 68.25469713805005,
+    "timing": {
+      "at": "2024-09-26 12:00:00",
+      "trains": 1081,
+      "targets": 15640,
+      "seconds": 0.2014
+    },
+    "importance": {
+      "usual_change": 10.326934501751019,
+      "current": 6.596669408219435,
+      "minutes": 3.1053198242311337,
+      "usual_target": 1.9390533809415842,
+      "speed": 1.6466172464041713,
+      "zone": 1.1537384545727172,
+      "trend": 0.6883547303398889,
+      "prev1": 0.639822709039904,
+      "progress": 0.6205719765478573,
+      "halt_minutes": 0.39175907737073296,
+      "kind": 0.3348362713429456,
+      "stops": 0.294134883958654,
+      "prev2": 0.2886883699535551,
+      "origin": 0.2825923300871192,
+      "km": 0.26934089349378726,
+      "prev3": 0.24656578083857544,
+      "hour": 0.21365903852071505,
+      "recent_mean": 0.16966061298753676,
+      "usual_section": 0.15506051817206223,
+      "traffic": 0.15487414289616844,
+      "peak": 0.14903846125303644,
+      "recent_count": 0.0730032090493804,
+      "last_section": 0.0677439568761059,
+      "weekday": 0.01290374267254709
+    },
+    "shap_rows": 3000,
+    "groups": {
+      "stops": {
+        "1": {
+          "mae": 7.1775,
+          "rmse": 29.1106,
+          "within_5": 0.70406,
+          "within_10": 0.84331,
+          "within_15": 0.90151,
+          "n": 205627,
+          "coverage": 0.81718,
+          "baseline_mae": {
+            "Timetable": 31.2713,
+            "Persistence": 9.8667,
+            "Station history": 28.8405,
+            "Current delay + usual_change": 8.1738
+          },
+          "lost_to": []
+        },
+        "2\u20133": {
+          "mae": 10.9079,
+          "rmse": 36.2544,
+          "within_5": 0.57034,
+          "within_10": 0.7429,
+          "within_15": 0.82853,
+          "n": 382161,
+          "coverage": 0.8273,
+          "baseline_mae": {
+            "Timetable": 32.3076,
+            "Persistence": 14.7401,
+            "Station history": 29.913,
+            "Current delay + usual_change": 12.4442
+          },
+          "lost_to": []
+        },
+        "4\u20136": {
+          "mae": 15.4986,
+          "rmse": 46.1296,
+          "within_5": 0.4755,
+          "within_10": 0.64827,
+          "within_15": 0.74876,
+          "n": 501385,
+          "coverage": 0.82622,
+          "baseline_mae": {
+            "Timetable": 33.6957,
+            "Persistence": 20.3313,
+            "Station history": 31.5854,
+            "Current delay + usual_change": 17.6535
+          },
+          "lost_to": []
+        },
+        "7\u201310": {
+          "mae": 19.9951,
+          "rmse": 54.958,
+          "within_5": 0.42152,
+          "within_10": 0.58181,
+          "within_15": 0.68293,
+          "n": 542704,
+          "coverage": 0.82501,
+          "baseline_mae": {
+            "Timetable": 35.1845,
+            "Persistence": 25.5225,
+            "Station history": 33.777,
+            "Current delay + usual_change": 22.6803
+          },
+          "lost_to": []
+        },
+        "11+": {
+          "mae": 29.5549,
+          "rmse": 67.2903,
+          "within_5": 0.36507,
+          "within_10": 0.49917,
+          "within_15": 0.58846,
+          "n": 1683553,
+          "coverage": 0.82222,
+          "baseline_mae": {
+            "Timetable": 39.7705,
+            "Persistence": 36.2299,
+            "Station history": 40.5828,
+            "Current delay + usual_change": 33.5692
+          },
+          "lost_to": []
+        }
+      },
+      "delay": {
+        "0": {
+          "mae": 15.5608,
+          "rmse": 56.9237,
+          "within_5": 0.61636,
+          "within_10": 0.72479,
+          "within_15": 0.78825,
+          "n": 958224,
+          "coverage": 0.88372,
+          "baseline_mae": {
+            "Timetable": 18.312,
+            "Persistence": 18.312,
+            "Station history": 29.8911,
+            "Current delay + usual_change": 17.9932
+          },
+          "lost_to": []
+        },
+        "1\u201315": {
+          "mae": 17.424,
+          "rmse": 40.8532,
+          "within_5": 0.44587,
+          "within_10": 0.62097,
+          "within_15": 0.7196,
+          "n": 1009742,
+          "coverage": 0.79543,
+          "baseline_mae": {
+            "Timetable": 21.756,
+            "Persistence": 20.3061,
+            "Station history": 24.9767,
+            "Current delay + usual_change": 18.7524
+          },
+          "lost_to": []
+        },
+        "16\u201360": {
+          "mae": 21.2115,
+          "rmse": 46.0276,
+          "within_5": 0.35571,
+          "within_10": 0.53253,
+          "within_15": 0.64203,
+          "n": 958518,
+          "coverage": 0.80445,
+          "baseline_mae": {
+            "Timetable": 30.5645,
+            "Persistence": 29.0007,
+            "Station history": 30.8146,
+            "Current delay + usual_change": 25.132
+          },
+          "lost_to": []
+        },
+        "61\u2013120": {
+          "mae": 34.8421,
+          "rmse": 56.9166,
+          "within_5": 0.19622,
+          "within_10": 0.32669,
+          "within_15": 0.42863,
+          "n": 226052,
+          "coverage": 0.80987,
+          "baseline_mae": {
+            "Timetable": 69.0963,
+            "Persistence": 51.3978,
+            "Station history": 52.3202,
+            "Current delay + usual_change": 42.0089
+          },
+          "lost_to": []
+        },
+        "121+": {
+          "mae": 81.7209,
+          "rmse": 145.5866,
+          "within_5": 0.11294,
+          "within_10": 0.2005,
+          "within_15": 0.27346,
+          "n": 162894,
+          "coverage": 0.77537,
+          "baseline_mae": {
+            "Timetable": 228.9288,
+            "Persistence": 93.526,
+            "Station history": 151.1829,
+            "Current delay + usual_change": 88.0921
+          },
+          "lost_to": []
+        }
+      },
+      "type": {
+        "Rajdhani": {
+          "mae": 21.6246,
+          "rmse": 51.861,
+          "within_5": 0.37846,
+          "within_10": 0.55729,
+          "within_15": 0.66848,
+          "n": 8265,
+          "coverage": 0.82371,
+          "baseline_mae": {
+            "Timetable": 28.3601,
+            "Persistence": 23.7044,
+            "Station history": 33.6484,
+            "Current delay + usual_change": 24.4557
+          },
+          "lost_to": []
+        },
+        "Shatabdi": {
+          "mae": 8.3574,
+          "rmse": 15.9667,
+          "within_5": 0.56197,
+          "within_10": 0.76237,
+          "within_15": 0.86143,
+          "n": 14426,
+          "coverage": 0.82573,
+          "baseline_mae": {
+            "Timetable": 19.1336,
+            "Persistence": 12.054,
+            "Station history": 13.1034,
+            "Current delay + usual_change": 8.8066
+          },
+          "lost_to": []
+        },
+        "Vande Bharat": {
+          "mae": 6.7896,
+          "rmse": 14.7341,
+          "within_5": 0.63096,
+          "within_10": 0.82101,
+          "within_15": 0.8984,
+          "n": 9045,
+          "coverage": 0.81205,
+          "baseline_mae": {
+            "Timetable": 10.2702,
+            "Persistence": 8.891,
+            "Station history": 11.2835,
+            "Current delay + usual_change": 7.3408
+          },
+          "lost_to": []
+        },
+        "Duronto": {
+          "mae": 40.2917,
+          "rmse": 131.5664,
+          "within_5": 0.38873,
+          "within_10": 0.5662,
+          "within_15": 0.66972,
+          "n": 1420,
+          "coverage": 0.81972,
+          "baseline_mae": {
+            "Timetable": 97.3014,
+            "Persistence": 46.6768,
+            "Station history": 79.4656,
+            "Current delay + usual_change": 39.8588
+          },
+          "lost_to": [
+            "Current delay + usual_change"
+          ]
+        },
+        "Superfast": {
+          "mae": 19.5559,
+          "rmse": 54.4832,
+          "within_5": 0.50164,
+          "within_10": 0.64727,
+          "within_15": 0.73451,
+          "n": 204749,
+          "coverage": 0.82465,
+          "baseline_mae": {
+            "Timetable": 28.5781,
+            "Persistence": 23.3553,
+            "Station history": 32.203,
+            "Current delay + usual_change": 23.744
+          },
+          "lost_to": []
+        },
+        "Express": {
+          "mae": 21.7771,
+          "rmse": 54.2717,
+          "within_5": 0.42967,
+          "within_10": 0.57933,
+          "within_15": 0.67059,
+          "n": 2621769,
+          "coverage": 0.82388,
+          "baseline_mae": {
+            "Timetable": 35.2009,
+            "Persistence": 27.4364,
+            "Station history": 35.7302,
+            "Current delay + usual_change": 24.7328
+          },
+          "lost_to": []
+        },
+        "Special": {
+          "mae": 53.8962,
+          "rmse": 129.5051,
+          "within_5": 0.34797,
+          "within_10": 0.45968,
+          "within_15": 0.53416,
+          "n": 126730,
+          "coverage": 0.79553,
+          "baseline_mae": {
+            "Timetable": 110.6375,
+            "Persistence": 65.5646,
+            "Station history": 77.4891,
+            "Current delay + usual_change": 55.2327
+          },
+          "lost_to": []
+        },
+        "Other": {
+          "mae": 17.2543,
+          "rmse": 38.8985,
+          "within_5": 0.46726,
+          "within_10": 0.62302,
+          "within_15": 0.71578,
+          "n": 329026,
+          "coverage": 0.8313,
+          "baseline_mae": {
+            "Timetable": 26.8049,
+            "Persistence": 21.7692,
+            "Station history": 27.5983,
+            "Current delay + usual_change": 21.1374
+          },
+          "lost_to": []
+        }
+      },
+      "zone": {
+        "CR": {
+          "mae": 24.2235,
+          "rmse": 60.9374,
+          "within_5": 0.40211,
+          "within_10": 0.55653,
+          "within_15": 0.65348,
+          "n": 214087,
+          "coverage": 0.83507,
+          "baseline_mae": {
+            "Timetable": 44.2259,
+            "Persistence": 30.6588,
+            "Station history": 45.867,
+            "Current delay + usual_change": 26.9601
+          },
+          "lost_to": []
+        },
+        "ECOR": {
+          "mae": 22.8006,
+          "rmse": 47.4377,
+          "within_5": 0.39135,
+          "within_10": 0.53315,
+          "within_15": 0.62582,
+          "n": 177599,
+          "coverage": 0.82722,
+          "baseline_mae": {
+            "Timetable": 37.8187,
+            "Persistence": 28.8376,
+            "Station history": 34.3013,
+            "Current delay + usual_change": 24.6845
+          },
+          "lost_to": []
+        },
+        "ECR": {
+          "mae": 23.7682,
+          "rmse": 62.6509,
+          "within_5": 0.43548,
+          "within_10": 0.59049,
+          "within_15": 0.68089,
+          "n": 261996,
+          "coverage": 0.81369,
+          "baseline_mae": {
+            "Timetable": 38.964,
+            "Persistence": 29.7275,
+            "Station history": 36.1129,
+            "Current delay + usual_change": 26.2883
+          },
+          "lost_to": []
+        },
+        "ER": {
+          "mae": 15.1244,
+          "rmse": 39.5411,
+          "within_5": 0.53321,
+          "within_10": 0.68726,
+          "within_15": 0.76807,
+          "n": 160375,
+          "coverage": 0.81907,
+          "baseline_mae": {
+            "Timetable": 20.7045,
+            "Persistence": 18.4674,
+            "Station history": 24.2309,
+            "Current delay + usual_change": 18.9116
+          },
+          "lost_to": []
+        },
+        "KRCL": {
+          "mae": 25.3006,
+          "rmse": 46.9634,
+          "within_5": 0.28394,
+          "within_10": 0.42835,
+          "within_15": 0.53616,
+          "n": 36286,
+          "coverage": 0.846,
+          "baseline_mae": {
+            "Timetable": 52.0132,
+            "Persistence": 36.0475,
+            "Station history": 50.3485,
+            "Current delay + usual_change": 28.9779
+          },
+          "lost_to": []
+        },
+        "NCR": {
+          "mae": 29.7677,
+          "rmse": 78.7587,
+          "within_5": 0.34536,
+          "within_10": 0.48785,
+          "within_15": 0.58366,
+          "n": 176695,
+          "coverage": 0.84872,
+          "baseline_mae": {
+            "Timetable": 54.6955,
+            "Persistence": 35.7279,
+            "Station history": 55.0062,
+            "Current delay + usual_change": 35.2449
+          },
+          "lost_to": []
+        },
+        "NE": {
+          "mae": 38.2439,
+          "rmse": 106.3776,
+          "within_5": 0.41264,
+          "within_10": 0.53855,
+          "within_15": 0.61954,
+          "n": 132785,
+          "coverage": 0.79705,
+          "baseline_mae": {
+            "Timetable": 61.739,
+            "Persistence": 46.738,
+            "Station history": 49.5277,
+            "Current delay + usual_change": 39.0392
+          },
+          "lost_to": []
+        },
+        "NFR": {
+          "mae": 28.0997,
+          "rmse": 65.6343,
+          "within_5": 0.40827,
+          "within_10": 0.55532,
+          "within_15": 0.64877,
+          "n": 112299,
+          "coverage": 0.79652,
+          "baseline_mae": {
+            "Timetable": 38.0201,
+            "Persistence": 32.6858,
+            "Station history": 42.0498,
+            "Current delay + usual_change": 31.2957
+          },
+          "lost_to": []
+        },
+        "NR": {
+          "mae": 30.3976,
+          "rmse": 74.6937,
+          "within_5": 0.36572,
+          "within_10": 0.50839,
+          "within_15": 0.59819,
+          "n": 431673,
+          "coverage": 0.81512,
+          "baseline_mae": {
+            "Timetable": 47.4226,
+            "Persistence": 35.5026,
+            "Station history": 48.0374,
+            "Current delay + usual_change": 33.866
+          },
+          "lost_to": []
+        },
+        "NWR": {
+          "mae": 11.3295,
+          "rmse": 28.8922,
+          "within_5": 0.56676,
+          "within_10": 0.72773,
+          "within_15": 0.81371,
+          "n": 196019,
+          "coverage": 0.81849,
+          "baseline_mae": {
+            "Timetable": 16.8127,
+            "Persistence": 16.0429,
+            "Station history": 15.8683,
+            "Current delay + usual_change": 12.9694
+          },
+          "lost_to": []
+        },
+        "SCR": {
+          "mae": 21.0367,
+          "rmse": 45.8025,
+          "within_5": 0.40657,
+          "within_10": 0.54834,
+          "within_15": 0.64209,
+          "n": 339660,
+          "coverage": 0.80973,
+          "baseline_mae": {
+            "Timetable": 33.4454,
+            "Persistence": 28.3477,
+            "Station history": 34.4382,
+            "Current delay + usual_change": 24.9853
+          },
+          "lost_to": []
+        },
+        "SECR": {
+          "mae": 34.3275,
+          "rmse": 73.7794,
+          "within_5": 0.31863,
+          "within_10": 0.45423,
+          "within_15": 0.54386,
+          "n": 90597,
+          "coverage": 0.85988,
+          "baseline_mae": {
+            "Timetable": 55.9964,
+            "Persistence": 39.6446,
+            "Station history": 60.6414,
+            "Current delay + usual_change": 42.1444
+          },
+          "lost_to": []
+        },
+        "SER": {
+          "mae": 30.5456,
+          "rmse": 55.941,
+          "within_5": 0.31665,
+          "within_10": 0.44206,
+          "within_15": 0.52783,
+          "n": 110551,
+          "coverage": 0.83861,
+          "baseline_mae": {
+            "Timetable": 59.479,
+            "Persistence": 39.1911,
+            "Station history": 51.4229,
+            "Current delay + usual_change": 33.582
+          },
+          "lost_to": []
+        },
+        "SR": {
+          "mae": 12.9248,
+          "rmse": 34.3746,
+          "within_5": 0.51739,
+          "within_10": 0.68787,
+          "within_15": 0.77974,
+          "n": 299351,
+          "coverage": 0.82831,
+          "baseline_mae": {
+            "Timetable": 20.841,
+            "Persistence": 17.142,
+            "Station history": 19.4516,
+            "Current delay + usual_change": 14.7317
+          },
+          "lost_to": []
+        },
+        "SWR": {
+          "mae": 13.0613,
+          "rmse": 34.4776,
+          "within_5": 0.52042,
+          "within_10": 0.68093,
+          "within_15": 0.77145,
+          "n": 108079,
+          "coverage": 0.8235,
+          "baseline_mae": {
+            "Timetable": 19.9992,
+            "Persistence": 17.7501,
+            "Station history": 18.7688,
+            "Current delay + usual_change": 14.5568
+          },
+          "lost_to": []
+        },
+        "WCR": {
+          "mae": 21.7252,
+          "rmse": 50.3548,
+          "within_5": 0.42239,
+          "within_10": 0.56546,
+          "within_15": 0.65765,
+          "n": 208346,
+          "coverage": 0.85598,
+          "baseline_mae": {
+            "Timetable": 41.3246,
+            "Persistence": 28.0316,
+            "Station history": 43.3157,
+            "Current delay + usual_change": 26.242
+          },
+          "lost_to": []
+        },
+        "WR": {
+          "mae": 11.3593,
+          "rmse": 30.1456,
+          "within_5": 0.56863,
+          "within_10": 0.72735,
+          "within_15": 0.81527,
+          "n": 259032,
+          "coverage": 0.81459,
+          "baseline_mae": {
+            "Timetable": 16.2277,
+            "Persistence": 14.8848,
+            "Station history": 16.0201,
+            "Current delay + usual_change": 13.2387
+          },
+          "lost_to": []
+        }
+      }
+    },
+    "comparison_mae_delta": {
+      "MLP": 0.16869999999999763,
+      "No history": 3.1103999999999985,
+      "No network": 0.08299999999999841,
+      "Neither": 3.3059999999999974
+    }
+  },
+  "backwards_arrivals": {
+    "all_dates": 29264,
+    "test": 4867
+  },
+  "comparison": {
+    "MLP": {
+      "features": [
+        "current",
+        "prev1",
+        "prev2",
+        "prev3",
+        "trend",
+        "origin",
+        "peak",
+        "stops",
+        "km",
+        "minutes",
+        "speed",
+        "halt_minutes",
+        "progress",
+        "kind",
+        "hour",
+        "weekday",
+        "usual_change",
+        "usual_target",
+        "usual_section",
+        "last_section",
+        "recent_mean",
+        "recent_count",
+        "traffic",
+        "zone"
+      ],
+      "training_start": "2024-09-01",
+      "training_end_exclusive": "2024-09-21",
+      "mae": 22.4958,
+      "rmse": 58.246,
+      "within_5": 0.4589,
+      "within_10": 0.59082,
+      "within_15": 0.67682
+    },
+    "No history": {
+      "features": [
+        "current",
+        "prev1",
+        "prev2",
+        "prev3",
+        "trend",
+        "origin",
+        "peak",
+        "stops",
+        "km",
+        "minutes",
+        "speed",
+        "halt_minutes",
+        "progress",
+        "kind",
+        "hour",
+        "weekday",
+        "last_section",
+        "recent_mean",
+        "recent_count",
+        "traffic",
+        "zone"
+      ],
+      "training_start": "2024-09-01",
+      "training_end_exclusive": "2024-09-21",
+      "mae": 25.4375,
+      "rmse": 63.8388,
+      "within_5": 0.43755,
+      "within_10": 0.574,
+      "within_15": 0.65552
+    },
+    "No network": {
+      "features": [
+        "current",
+        "prev1",
+        "prev2",
+        "prev3",
+        "trend",
+        "origin",
+        "peak",
+        "stops",
+        "km",
+        "minutes",
+        "speed",
+        "halt_minutes",
+        "progress",
+        "kind",
+        "hour",
+        "weekday",
+        "usual_change",
+        "usual_target",
+        "usual_section"
+      ],
+      "training_start": "2024-09-01",
+      "training_end_exclusive": "2024-09-21",
+      "mae": 22.4101,
+      "rmse": 58.013,
+      "within_5": 0.43694,
+      "within_10": 0.58243,
+      "within_15": 0.67325
+    },
+    "Neither": {
+      "features": [
+        "current",
+        "prev1",
+        "prev2",
+        "prev3",
+        "trend",
+        "origin",
+        "peak",
+        "stops",
+        "km",
+        "minutes",
+        "speed",
+        "halt_minutes",
+        "progress",
+        "kind",
+        "hour",
+        "weekday"
+      ],
+      "training_start": "2024-09-01",
+      "training_end_exclusive": "2024-09-21",
+      "mae": 25.6331,
+      "rmse": 64.145,
+      "within_5": 0.44128,
+      "within_10": 0.57573,
+      "within_15": 0.65544
+    }
+  },
+  "graph": {
+    "features": [
+      "current",
+      "prev1",
+      "prev2",
+      "prev3",
+      "trend",
+      "origin",
+      "peak",
+      "stops",
+      "km",
+      "minutes",
+      "speed",
+      "halt_minutes",
+      "progress",
+      "kind",
+      "hour",
+      "weekday",
+      "usual_change",
+      "usual_target",
+      "usual_section",
+      "last_section",
+      "recent_mean",
+      "recent_count",
+      "traffic",
+      "zone",
+      "departure_node",
+      "target_node"
+    ],
+    "training_start": "2024-09-01",
+    "training_end_exclusive": "2024-09-21",
+    "stations": 4719,
+    "mae": 22.8437,
+    "rmse": 59.4304,
+    "within_5": 0.45815,
+    "within_10": 0.59132,
+    "within_15": 0.67728
+  },
+  "drift": {
+    "rows_per_split": 100000,
+    "largest_shift": "weekday",
+    "gap": 0.3254748582839966
+  },
+  "map": {
+    "test_fraction": 0.964361015390617,
+    "codes": 8697
+  },
+  "weather": {
+    "stations": 11,
+    "train_pairs": 10621,
+    "validation_pairs": 8927,
+    "mae": {
+      "control": 27.237226209112702,
+      "weather": 27.454329794449066
+    },
+    "improved": false,
+    "features": [
+      "current",
+      "prev1",
+      "prev2",
+      "prev3",
+      "trend",
+      "origin",
+      "peak",
+      "stops",
+      "km",
+      "minutes",
+      "speed",
+      "halt_minutes",
+      "progress",
+      "kind",
+      "hour",
+      "weekday",
+      "usual_change",
+      "usual_target",
+      "usual_section",
+      "last_section",
+      "recent_mean",
+      "recent_count",
+      "traffic",
+      "zone",
+      "temperature_2m",
+      "precipitation"
+    ],
+    "training_start": "2024-09-01",
+    "training_end_exclusive": "2024-09-21",
+    "mae_delta": 0.2171035853363641
+  },
+  "sensitivity": {
+    "all_dates": {
+      "unflagged": {
+        "journeys": 41599,
+        "mean_stops": 19.410779105266954,
+        "mean_journey_delay_min": 20.75007703234018,
+        "mean_destination_delay_min": 21.387268924733768,
+        "mean_stop_delay_min": 23.626935523221324
+      },
+      "flagged": {
+        "journeys": 15748,
+        "mean_stops": 29.914719329438658,
+        "mean_journey_delay_min": 47.94578994501727,
+        "mean_destination_delay_min": 38.52686055372111,
+        "mean_stop_delay_min": 48.89892102900252
+      },
+      "combined": {
+        "journeys": 57347,
+        "mean_stops": 22.29525520079516,
+        "mean_journey_delay_min": 28.218263457939408,
+        "mean_destination_delay_min": 26.093954348091444,
+        "mean_stop_delay_min": 32.93858353812005
+      }
+    },
+    "test": {
+      "unflagged": {
+        "journeys": 7106,
+        "mean_stops": 19.51998311286237,
+        "mean_journey_delay_min": 20.83294741416453,
+        "mean_destination_delay_min": 21.62721643681396,
+        "mean_stop_delay_min": 23.624977470820205,
+        "pairs": 1868644,
+        "model_mae": 18.314836930959466,
+        "persistence_mae": 22.736308253471503,
+        "change_mae": 21.518607658413956,
+        "coverage": 0.8448329376810136
+      },
+      "flagged": {
+        "journeys": 2593,
+        "mean_stops": 29.547628229849597,
+        "mean_journey_delay_min": 44.17898277339114,
+        "mean_destination_delay_min": 38.941766293868106,
+        "mean_stop_delay_min": 42.51463774358171,
+        "pairs": 1446786,
+        "model_mae": 27.50928159916496,
+        "persistence_mae": 34.70856090672705,
+        "change_mae": 30.344015974679788,
+        "coverage": 0.7960693564908701
+      },
+      "combined": {
+        "journeys": 9699,
+        "mean_stops": 22.200845447984328,
+        "mean_journey_delay_min": 27.074443412357606,
+        "mean_destination_delay_min": 26.25621198061656,
+        "mean_stop_delay_min": 30.346270306419104,
+        "pairs": 3315430,
+        "model_mae": 22.327104969715908,
+        "persistence_mae": 27.960755015186567,
+        "change_mae": 25.36983576344315,
+        "coverage": 0.8235535058800819
+      }
+    }
+  },
+  "cleaned_subset": {
+    "label": "Earlier cleaned subset",
+    "test_pairs": 1868644,
+    "journeys": 7106,
+    "model_mae": 17.847,
+    "persistence_mae": 22.7363,
+    "coverage": 0.8341396221003038
+  },
+  "clock_sensitivity": {
+    "description": "Direct replication before guarding the availability of backward clocks. Same complete journeys, undirected edge lookup and temporal split.",
+    "test_pairs": 3315430,
+    "scores": {
+      "Timetable": {
+        "mae": 36.7138,
+        "rmse": 91.7052,
+        "within_5": 0.45308,
+        "within_10": 0.52319,
+        "within_15": 0.58585
+      },
+      "Persistence": {
+        "mae": 27.9608,
+        "rmse": 63.8518,
+        "within_5": 0.34816,
+        "within_10": 0.47662,
+        "within_15": 0.57488
+      },
+      "Station history": {
+        "mae": 36.1993,
+        "rmse": 76.2229,
+        "within_5": 0.26251,
+        "within_10": 0.40824,
+        "within_15": 0.51435
+      },
+      "Current delay + usual_change": {
+        "mae": 25.4068,
+        "rmse": 59.708,
+        "within_5": 0.36141,
+        "within_10": 0.50858,
+        "within_15": 0.61003
+      },
+      "LightGBM": {
+        "mae": 22.3524,
+        "rmse": 57.5382,
+        "within_5": 0.43411,
+        "within_10": 0.5827,
+        "within_15": 0.6739
+      }
+    },
+    "coverage": 0.8299176879017202
+  },
+  "verification": {
+    "python": "3.11.9",
+    "pipeline": [
+      "audit",
+      "features",
+      "train",
+      "evaluate",
+      "compare",
+      "graph",
+      "extra",
+      "sensitivity"
+    ],
+    "pytest": {
+      "tests": 17,
+      "skipped": 0,
+      "errors": 0,
+      "failures": 0,
+      "passed": 17,
+      "warnings": 14,
+      "dashboard_test": true
+    },
+    "launcher": {
+      "dashboard": "ok"
+    },
+    "docker": {
+      "python": "3.11.18",
+      "pages": [
+        "Live replay",
+        "Model performance",
+        "Control room",
+        "Station board",
+        "Connection checker",
+        "Delay patterns",
+        "Station map"
+      ],
+      "read_only_mounts": true,
+      "next_stop": true,
+      "engine": "29.9.3",
+      "compose": "5.7.1",
+      "healthy": [
+        "api",
+        "dashboard"
+      ],
+      "page_count": 7
+    },
+    "forecast": {
+      "request": {
+        "train": 12303,
+        "date": "2024-09-27",
+        "station": "DGR"
+      },
+      "targets": 22,
+      "next": "ASN",
+      "eta": "2024-09-27 10:37",
+      "destination": "NDLS",
+      "destination_eta": "2024-09-28 06:51"
+    },
+    "native_docker_equal": true
+  }
+}
